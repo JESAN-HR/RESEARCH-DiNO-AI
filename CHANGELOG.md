@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keep local credentials, model checkpoints, research caches, drafts and build archives out of routine Git adds. Limit TXT exceptions to the two dependency lists and two reviewed synthetic fixtures.
+
 ## 0.2.0 · local review build
 
 - Retain manual inclusions and exclusions by revision and source offsets, including repeated scans, re-review, cancellation and retry.

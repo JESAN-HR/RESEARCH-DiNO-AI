@@ -2,6 +2,14 @@
 
 **Corrected Windows development build. Research thresholds only, no deployed percentage.** Run `.\dist\research-dino-a-0.2.0\Start.cmd` from the workspace. The previous portable build and all previous reports are unchanged. Do not rely on v0.1.0 exclusions. Its old full exports may contain unchecked text.
 
+## GitHub source review
+
+- Public `main` at `688acfe` matched the local commit. The two commits together contained 63 distinct files. No model pack, runtime, research corpus, report or apparent access token was found. GitHub had no release. Start with [developer setup](README.md#prepare-a-new-developer-machine) on a new checkout. The local launcher requires a separate build.
+- `git fsck --full` and `.\.venv\Scripts\python.exe -m pip check` passed. With `$env:QT_QPA_PLATFORM='offscreen'`, `.\scripts\test.ps1 --tb=short -ra` passed 49 tests with zero skips and two SWIG warnings. `.\.venv\Scripts\python.exe -B tools\reference.py` again gave zero absolute difference on CPU for the synthetic demo.
+- Clean source check with the existing Python environment only. Export the index to an empty directory with `git checkout-index --all --prefix=<directory>/`, set `PYTHONPATH` to its `src`, and run the original environment's `python.exe -m pytest -q -ra --tb=short` from that directory with Qt offscreen. 47 passed, 0 failed, 2 skipped as expected without the local model. Fresh dependency installation and a disconnected Windows release check remain open.
+- Local ignore rules passed 49 exclusion probes in both case modes. `git ls-files -ci --exclude-standard` should return nothing. Check representative paths with `git check-ignore --no-index -v .env.local drafts/paper.md model.bin report.PDF review.zip`. Ignore rules do not protect commit metadata or previously tracked files.
+- Research reproducibility issue. Git normalized the mixed line endings of `docs/STUDY-PLAN.md`. The text matches after newline normalization. The published pilot hash covers the original bytes, while `tools/study.py` reads raw checkout bytes. A fresh Windows checkout can reject the original frozen settings. Preserve the evidence and standardize plan hashing before reusing a research cache. The reader does not load this cache.
+
 ## Review and verification
 
 - Read the independent review and added tests/test_repeat.py before changing production. `$env:QT_QPA_PLATFORM='offscreen'` and `.\scripts\test.ps1 tests/test_repeat.py --tb=short` initially reproduced 3 failures, 1 pass. Old counts were 113 analyzed / 16 excluded, then 128 / 1. Re-review restored the unchecked paragraph and the full PDF exposed it. Summary-only was safe.
