@@ -25,7 +25,7 @@ def checked(path, sha):
     return path
 
 
-def plos_groups():
+def plos_groups(*, unused=False):
     response = checked(CACHE / "plos.json", "2d1c741e040d30e662fa0ca42b83415b0190d0f335c48dc467a65c573327b3c6")
     papers = json.loads(response.read_bytes())["resultList"]["result"]
     seen, rows = set(), []
@@ -57,6 +57,8 @@ def plos_groups():
                          split=split, label="human", language="en", text=abstract, unit="abstract"))
     if len(rows) < 151:
         raise ValueError(f"Insufficient PLOS groups ({len(rows)}).")
+    if unused:
+        return rows[151:]
     return rows[:148], rows[148:151], skips
 
 

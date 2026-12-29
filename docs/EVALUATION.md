@@ -1,5 +1,47 @@
 # Evaluation protocol and measurements
 
+## v0.3.0 crossed pilot
+
+Read the [design](CROSSED-PLAN.md), [aggregate tables](CROSSED-RESULTS.md) and [model register](MODELS.md) together. Each detector used a separate cutoff frozen before its test inference. No fitted decision enters the reader. The comparison includes only public data. The SciDet-Bench [release](https://huggingface.co/datasets/SpeedAI-Lab/SciDet-Bench) labels directly rewritten variants as machine output. Source text retains its own licenses. Treat these as local research results only.
+
+**The notes problem persists.** At the 5% calibration target, Desklib detected 0/16 DeepSeek notes drafts and 5/16 Qwen notes drafts. The respective topic results were 6/16 and 16/16. The gap between tasks within each generator and the gap between generators within each task both matter. These small descriptive comparisons do not isolate the cause. The eight machine cells contain 132 scored windows. Desklib detected 57/132 (43.18%, paper-bootstrap 95% interval 34.33% to 52.99%). All 17 scored human windows were below or tied with the decision value. Sixteen human groups cannot verify a low false-alarm rate.
+
+Across all 144 matched inputs each detector evaluated 23,822/23,822 words. The constructed mixed check is reported separately. This is a new sample. No claim is made that the original ten excluded inputs are now valid. Do not compare changes in accuracy across unmatched cohorts. Realistic extraction, language background, editing intent, human paper-level exposure and generator provenance still require independent validation.
+
+**Model decision.** At the 5% target, Tiny and Ettin flagged 11 and 9 of 16 human controls respectively. Tiny was faster on this workload. Their higher recall at that operating point cannot justify deploying them. No new model, ensemble, style penalty or raw-to-percentage conversion. The 1% target is especially unstable with 40 controls. Mark all inspected families as spent.
+
+### Reproduce from pinned public caches
+
+Use the developer installation. Work on unsynced storage with a separate unsynced TEMP and TMP. The network steps below are for a new cache only. A changed Europe PMC response, a missing prior inventory or different model files must be investigated before reproduction. The completed run used the existing pinned PLOS response, article XML and SciDet inventory. SciDet author metadata is unavailable. The split check groups available authors and canonical papers and screens for lexical overlap. A negative check does not prove independence.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pip install -r requirements-eval.txt
+.\scripts\prepare-evaluation.ps1
+& $py tools/scidet.py
+.\scripts\prepare-study.ps1
+.\scripts\prepare-articles.ps1
+```
+
+With the caches present, run the offline commands in separate processes. Existing evidence is protected. Do not erase a previous run to change thresholds.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py -B -m tools.crossed audit
+& $py -B -m tools.crossed desklib
+& $py -B -m tools.crossed tiny
+& $py -B -m tools.crossed ettin
+& $py -B -m tools.crossed_tables
+& $py -B tools/benchmark.py --words 1000 10000 --runs 1
+```
+
+The first audit covered 452 records and 56,847 cross-partition comparisons. The 151 previous PLOS controls and 56 inspected SciDet families cannot enter the new calibration or test groups. The new plan and preprocessing hashes use LF normalization. Aggregates and frozen controls are stored under the temporary research-dino-crossed-v03 directory. The tables command verifies matching cohort and code hashes across all three runs. Use the exact same environment for reproduction. Platform, dependency or numerical differences may prevent identical tables.
+
+Synthetic FP32 for this version, four threads and batch one, measured startup 13.68 s, then 1,000 words in 13.19 s across three windows (75.8 words/s, peak 1,710 MiB) and 10,000 words in 113.52 s across 22 windows (88.1 words/s, peak 1,714 MiB). One run each in the same process on the development computer. No tail latency estimate. Separate model measurements in the tables include a corpus audit.
+
+The following sections preserve historical protocols and findings. Use the original version for historical reproduction. Git normalized the v0.2.0 plan's mixed newlines, so its checked-out bytes may fail its original raw-byte binding. Do not rewrite frozen evidence.
+
+
 ## v0.2.0 independent pilot
 
 Read the [prespecified plan](STUDY-PLAN.md) and [aggregate results](PILOT-DETAILS.md) together. The updated CPU pipeline uses the same TXT extraction, automatic exclusions, fast tokenizer and disjoint targets as the desktop. Continuous eligible prose may cross paragraphs and pages, with a full source range. At a window boundary, fewer than 20 words may borrow nearby eligible words from the same uninterrupted section within the token budget. Context never increases the target count. If the minimum cannot be met the target is excluded, unscored and counted. The 20-word rule is provisional.

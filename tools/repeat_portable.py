@@ -1,4 +1,4 @@
-"""Run with the v0.2.0 portable python.exe. Synthetic review fixture only."""
+"""Run with the portable python.exe. Synthetic review fixture only."""
 import os
 from pathlib import Path
 import socket

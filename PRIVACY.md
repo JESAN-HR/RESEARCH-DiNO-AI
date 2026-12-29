@@ -2,6 +2,12 @@
 
 RESEARCH-DiNO-A! runs on the local computer. The reader has no account, analytics, cloud fallback, network model search, update checker, crash uploader or training function. There is no user-writing dataset. Developer dependency installation, registry checks and asset downloads are separate, explicit network operations. Never use those tools with private drafts.
 
+## v0.3.0 private package
+
+The launcher starts a local isolated windowed Python process. The complete package includes local Markdown and HTML help, the PDF manual and the verified model. Settings and counts are in memory. Paste reads the clipboard only when requested. The offline label describes processing, not system connectivity. Installed copies add conventional Windows registration and shortcuts. These do not contain application scan history. Store reports outside application directories.
+
+The build verifies temporary extraction before installation. It uses fixed synthetic inputs for screenshots and sample PDFs. The crossed research study reads pinned public data and writes aggregate evidence and study hashes in a separate unsynced cache. Neither component opens personal drafts. The installer and reader are unsigned private test artifacts. No public distribution.
+
 ## Exclusion and report privacy
 
 **Reports exported by v0.1.0 may include the full text of unchecked passages.** The earlier version could also silently restore a paragraph on repeat scans. Treat older reports as potentially sensitive. This update does not overwrite, redact or inspect them.

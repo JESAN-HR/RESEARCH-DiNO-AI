@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 · private Windows development build
+
+- Add the x64 windowed launcher, icon, versioned portable and per-user Inno Setup packaging. Verify a temporary extraction without installing the application.
+- Generate the offline help center, three illustrated PDF guides, synthetic reports and SHA-256 inventories. Add settings, paste, live counts and offline help to the reader.
+- Replace vertical-bar counting with evidence of table structure. Cover inline formulas, Markdown, TSV and retained manual overrides.
+- Compare the reference and two ONNX candidates on independent matched tasks. Preserve research-only cutoffs, detector weights and percentage suppression.
+
 
 - Keep local credentials, model checkpoints, research caches, drafts and build archives out of routine Git adds. Limit TXT exceptions to the two dependency lists and two reviewed synthetic fixtures.
 

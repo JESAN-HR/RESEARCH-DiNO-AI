@@ -1,4 +1,37 @@
-# RESEARCH-DiNO-A! handoff · v0.2.0
+# RESEARCH-DiNO-A! handoff · v0.3.0
+
+**Private Windows engineering build verified on the development PC. Distribution blocked.** Base commit 019d8a9. Keep Desklib Academic v1.01 FP32 as the CPU reference. No calibrated percentage, public release, installation on the host or push. See the [development report](docs/V03-HANDOFF.md), [crossed study](docs/CROSSED-RESULTS.md), [license review](docs/THIRD-PARTY-REVIEW.md) and [next milestone](ROADMAP.md).
+
+## Current build and reproducible checks
+
+- Full build job `dist\v0.3.0\all-dmotq2me` completed through `.\scripts\build-all.ps1` at 125% scaling using a fresh local TEMP and TMP. The standalone `.\scripts\build-exe.ps1` also compiled successfully. Launcher and setup use version 0.3.0.0 and publisher RESEARCH-DiNO-A! contributors. Prior builds remain separate.
+- The installer at `offline\RESEARCH-DiNO-A-Setup-0.3.0-x64.exe` is 1,890,129,102 bytes. SHA-256 `dbad699f66e39382622627f7d9d3e96c6f3f283ae119fd82bbb3d9fd9665549e`. The packaged launcher at `portable\RESEARCH-DiNO-A.exe` has SHA-256 `35da3f0f32a00c1f8a32be8dd08fe24cf015a9b9ba84466ff37413536308cc56`. The private payload has 21,650 files totaling 2,584,839,846 bytes. BUILD.json and SHA256SUMS agree with the final setup file.
+- Guarded verification extracted the complete payload into temporary storage and exited before installation. The disk boundary probe used the exact required size and one byte less. A substituted synthetic model failed the check. No reader uninstall entry was created. No clean VM or Sandbox executable was available. Shortcut, upgrade, repair, uninstall, actual disk exhaustion and disconnected installation tests are pending.
+- The 70-test native build run passed. After extending the integrity and geometry probes and refreshing the stale editable metadata offline, the final suite passed 70 tests in 52.02 s, no skips, two SWIG deprecation warnings. Initial table regression run gave 14 failures and one pass. After correction the 35-test math, core and document run passed. A layout assertion initially read stale button metrics after a theme change. Waiting for Qt to process the layout event corrected the test. Native settings, help and missing-model checks passed at 100%, 125%, 150% and 175%.
+- CPU parity on the fixed demo was exact at 0.3575449288. Repeated packaged scans preserved 112 eligible and 17 excluded words. TXT, DOCX and PDF versions of the synthetic magnitude example each gave 30/30 words. Summary and full export privacy passed. Two fresh EXE opens and closes passed. The isolated runtime and Python network probes reported no outbound attempts. Windows process sampling observed zero TCP/UDP endpoints over 555 process samples including imports and scans. No independent packet capture.
+- The first draft of the guide had missing glyphs in offscreen screenshots. Native capture fixed this. Inspected the 21-page complete guide, the shared chapters, covers and contents of the 15-page user and 16-page developer editions, plus synthetic reports. The local HTML has 16 internal chapter links and two synthetic screenshots. Copies are in `output\pdf\v0.3.0`.
+- The new [protocol](docs/CROSSED-PLAN.md) used five unused development controls, 40 separate calibration controls and 16 unused matched test families across eight disciplines plus four constructed splices. All three models completed 144 matched inputs. Audit found zero known conflicts over 56,847 cross-split comparisons. Author identities for SciDet and possible model training overlap remain unknown. On the 5% research target the reference caught 57/132 machine windows and flagged 0/17 human windows. Notes recall was 0/16 DeepSeek and 5/16 Qwen. Tiny and Ettin flagged 11 and 9 of 16 human paper groups. Do not deploy either candidate or reuse these papers for tuning. See [commands and timings](docs/EVALUATION.md).
+- The separate handoff is `output\research-dino-a-0.3.0-review.zip`. The archive command refuses existing output. Run it only for a new handoff after verifying synthetic sample exports.
+
+```powershell
+$job = '.\dist\v0.3.0\all-dmotq2me'
+$py = '.\.venv\Scripts\python.exe'
+$env:QT_QPA_PLATFORM='windows'
+$env:QT_SCALE_FACTOR='1.25'
+$env:DINO_COMPILER_TEST='1'
+.\scripts\test.ps1 --tb=short -ra
+& $py -B tools/reference.py
+.\scripts\verify-payload.ps1 -Folder "$job\portable" -Manifest "$job\portable.sha256"
+& $py -B -m tools.windows_qa "$job\portable"
+& $py -B -m tools.crossed audit
+& $py -B -m tools.crossed_tables
+```
+
+Before modifying detection, use the [roadmap](ROADMAP.md). The next gates are a fresh disconnected Windows matrix, exact third-party obligations, a signed build and a new author-linked evaluation focused on drafting from notes. No external delivery without explicit authorization.
+
+# Historical handoff · v0.2.0
+
+All instructions and measurements below refer to the previous version.
 
 **Corrected Windows development build. Research thresholds only, no deployed percentage.** Run `.\dist\research-dino-a-0.2.0\Start.cmd` from the workspace. The previous portable build and all previous reports are unchanged. Do not rely on v0.1.0 exclusions. Its old full exports may contain unchecked text.
 

@@ -4,15 +4,21 @@ Review English writing on your Windows computer. The reader has no account, subs
 
 **Experimental.** The detector can be wrong in either direction. A raw value measures how strongly a passage triggers the model's AI-generated label. It cannot tell you how much of a paper was written by AI or prove authorship, originality or misconduct. Flagged percentages remain unavailable. The research pilot does not provide a validated decision threshold.
 
+## Start here for v0.3.0
+
+**Source repository.** The private Windows package is built separately. Its runtime and model are intentionally absent from Git. New developers should start with [setup](docs/04-DEVELOPER-SETUP.md). For a prepared package see the [quick start](docs/01-QUICK-START.md), [installation guide](docs/02-INSTALLATION-GUIDE.md), [user manual](docs/03-USER-MANUAL.md) and [offline operation](docs/07-OFFLINE-USAGE.md).
+
+The [crossed diagnostic](docs/CROSSED-PLAN.md) tests two generators on identical writing tasks. Drafting from notes remains particularly difficult. Never make an academic decision from these responses. See [evidence](docs/11-EVALUATION-RESULTS.md) and [methodology](docs/10-DETECTION-METHODOLOGY.md).
+
 ## Open the local test build
 
-1. Open `dist\research-dino-a-0.2.0\Start.cmd` in the prepared project. Keep the runtime, application and models folders together. This local build includes Python and a verified model. It is unsigned and has not been cleared for redistribution.
+1. In the completed build folder under `dist\v0.3.0`, double-click `portable\RESEARCH-DiNO-A.exe` or use `portable\Start.cmd`. Keep the whole portable folder together. Setup in the offline folder is a separate option for a disposable test machine. The private build is unsigned and has not been cleared for redistribution.
 2. Wait for **Verified**. Paste an English draft or choose **Open file** for UTF-8 TXT, DOCX or a PDF with selectable text. The file chooser accepts a local folder address. Double-click a folder to enter it.
 3. Choose **Review selection**. Check reading order, columns, paragraph breaks and exclusions. Checked paragraphs are candidates for analysis. Unchecked text stays out of the model, including neighboring context. Repeat scans keep your choices. **Reset selection** restores defaults. Editing text, opening a file or clearing starts a new selection.
 4. Choose **Analyze**. The first scan may take a while as the CPU model starts. Use **Cancel** to stop. Amber marks analyzed passages, gray marks exclusions. Select a row to jump to its source. Neither color establishes authorship. Locations span the original preview pages and paragraphs. An isolated passage needs at least 20 words of eligible local context. Very short passages may be withheld, with a reason.
 5. Use **Export PDF** with a new filename. The default full report leaves out excluded excerpts. **Include excluded excerpts this time** explicitly adds them back, including manually unchecked text, for one export. **Summary only** omits all excerpts and original headings. Choose **Clear** to discard the session.
 
-**Older reports may contain unchecked text.** The v0.1.0 build is preserved for comparison. Use v0.2.0 for new reviews. The app never edits existing reports.
+**Older reports may contain unchecked text.** The v0.1.0 and v0.2.0 folders are preserved. Treat v0.1.0 reports as sensitive. The app never edits existing reports. Press F1 for the guide or use Settings for session-only preferences.
 
 **Protect your draft.** Use a local folder outside OneDrive or other sync services for sensitive work and reports. The app cannot prevent an operating system, clipboard manager or cloud service from copying files. Read [privacy limits](PRIVACY.md).
 
@@ -41,6 +47,8 @@ Windows x64, Python 3.12 x64 and PowerShell. These setup steps need internet acc
 .\scripts\run.ps1
 ```
 
-For a new local folder build use `.\scripts\build.ps1 -LocalModel`. The script requires an unused `dist\research-dino-a-0.2.0` destination. Without the switch it omits model weights. Test the assembled runtime with `.\dist\research-dino-a-0.2.0\runtime\python.exe -B tools\repeat_portable.py`. No clean-machine certification is implied.
+For a new private build, first run `.\scripts\prepare-compiler.ps1` once online. Then double-click `BUILD-WINDOWS.cmd` or run `.\scripts\build-all.ps1`. Each job creates a fresh folder in `dist\v0.3.0`. Look for BUILD.json before using the results. The [executable](docs/05-BUILD-EXECUTABLE.md) and [installer](docs/06-BUILD-INSTALLER.md) guides explain the separate commands.
+
+See also [models](docs/08-MODEL-MANAGEMENT.md), [architecture](docs/09-ARCHITECTURE.md), [security](docs/12-PRIVACY-AND-SECURITY.md), [troubleshooting](docs/13-TROUBLESHOOTING.md), [updates](docs/14-UPDATE-AND-UNINSTALL.md), [release checks](docs/15-RELEASE-CHECKLIST.md) and [FAQ](docs/16-FAQ.md).
 
 Original application code uses the [MIT license](LICENSE). External models, normalization material, runtime and libraries keep their own terms. See [models and notices](docs/MODELS.md), [evaluation evidence](docs/EVALUATION.md), [status](STATUS.md), [roadmap](ROADMAP.md) and [changes](CHANGELOG.md).

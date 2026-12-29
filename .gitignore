@@ -64,6 +64,8 @@ datasets/
 *.csv
 cutoffs-v02.json
 aggregate-v02.json
+*-frozen.json
+*-aggregate.json
 
 # Drafts, exports and reports. Only allow the reviewed text files below.
 drafts/

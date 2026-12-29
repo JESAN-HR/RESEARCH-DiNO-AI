@@ -38,9 +38,45 @@ def word_count(text):
     return sum(1 for _ in WORD.finditer(text))
 
 
+def _table_lines(text):
+    """Require row structure, not the number of mathematical delimiters."""
+    marked = set()
+    previous = None
+    for line in LINES.finditer(text):
+        value = line.group().strip()
+        separator = "\t" if "\t" in value else "|"
+        if separator not in value:
+            previous = None
+            continue
+        framed = separator == "|" and value.startswith("|") and value.endswith("|")
+        cells = value.strip("|").split(separator) if separator == "|" else value.split(separator)
+        rule = len(cells) >= 2 and all(re.fullmatch(r"\s*:?-{3,}:?\s*", c) for c in cells)
+        # Unframed pipes must separate fields. Embedded bars, norms and
+        # conditional expressions in running prose do not establish rows.
+        compact = all(c.strip() and word_count(c) <= 5 for c in cells)
+        prose = separator == "|" and any(c in value for c in "(){}=∑‖")
+        shaped = len(cells) >= 2 and (rule or (compact and not prose))
+        framed_row = framed and len(cells) >= 2 and (
+            value.startswith("| ") and value.endswith(" |") or compact and not prose
+            and all(c.strip() not in ("and", "or", "with") for c in cells))
+        if framed_row or rule or (shaped and len(cells) >= 3 and
+                                  (separator == "\t" or " | " in value)):
+            marked.add(line.start())
+        if previous:
+            prev, delim, width, strong, short = previous
+            adjacent = text[prev.end():line.start()] in ("\r", "\n", "\r\n")
+            if adjacent and delim == separator and width == len(cells) and (
+                    rule or strong or (short and shaped and separator == "\t")):
+                marked.update((prev.start(), line.start()))
+                rule = True
+        previous = line, separator, len(cells), rule, shaped
+    return marked
+
+
 def blocks(text, structural=None):
     """One nonblank extracted line per selectable unit."""
     structural = structural or {}
+    tables = _table_lines(text)
     tops = Counter()
     if "\f" in text:
         for part in text.split("\f"):
@@ -77,7 +113,9 @@ def blocks(text, structural=None):
             reason = "Heading"
         elif refs:
             reason = "References"
-        elif content.count("\t") >= 2 or content.count("|") >= 3:
+        elif reason:
+            pass  # Structural DOCX evidence takes precedence over text heuristics.
+        elif match.start() in tables:
             reason = "Possible table"
         elif "=" in content and word_count(content) < 12 and re.search(r"[+*/^∑√]", content):
             reason = "Possible equation"

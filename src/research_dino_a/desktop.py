@@ -9,12 +9,13 @@ from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPixmap, QPolygon, QTe
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDialog, QHBoxLayout, QLabel, QLineEdit,
     QListWidget, QListWidgetItem, QMessageBox, QPlainTextEdit, QProgressBar,
-    QPushButton, QSplitter, QTextEdit, QVBoxLayout, QWidget,
+    QPushButton, QSplitter, QTextEdit, QVBoxLayout, QWidget, QMenu, QSpinBox,
+    QScrollArea, QTextBrowser,
 )
 
 from . import NAME, VERSION
 from .extract import Document, InputError, read_document
-from .model import DEFAULT, SPEC, Cancelled, ModelError, UNAVAILABLE, validate
+from .model import DEFAULT, SPEC, ROOT, Cancelled, ModelError, UNAVAILABLE, validate
 from .prose import word_count
 from .report import export
 from .worker import run_isolated, WorkerError
@@ -24,16 +25,21 @@ from .storage import local_path, appears_synced, SYNC_WARNING
 CHECKED = Qt.CheckState.Checked
 
 
-def mark():
-    image = QPixmap(64, 64)
+def mark(size=64):
+    image = QPixmap(size, size)
     image.fill(Qt.GlobalColor.transparent)
     p = QPainter(image)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    p.scale(size / 64, size / 64)
     p.setPen(Qt.PenStyle.NoPen)
-    p.setBrush(QColor("#eaa84d"))
+    p.setBrush(QColor("#102f47"))
+    p.drawRoundedRect(0, 0, 64, 64, 15, 15)
+    p.translate(5, 3)
+    p.scale(.88, .86)
+    p.setBrush(QColor("#ffbf58"))
     for x, y in [(17, 32), (27, 28), (34, 19)]:
         p.drawPolygon(QPolygon([QPoint(x-6, y), QPoint(x-4, y-10), QPoint(x+5, y)]))
-    p.setBrush(QColor("#108777"))
+    p.setBrush(QColor("#47d4bd"))
     p.drawPolygon(QPolygon([QPoint(1, 27), QPoint(25, 36), QPoint(21, 49), QPoint(9, 42)]))
     p.drawEllipse(14, 26, 32, 25)
     p.drawRoundedRect(32, 9, 13, 36, 6, 6)
@@ -42,6 +48,10 @@ def mark():
         p.drawRoundedRect(x, 42, 8, 15, 3, 3)
     p.setBrush(QColor("#ffffff"))
     p.drawEllipse(44, 11, 6, 6)
+    p.setBrush(QColor("#102f47"))
+    p.drawEllipse(46, 12, 3, 3)
+    p.setBrush(QColor("#ffbf58"))
+    p.drawRoundedRect(10, 59, 45, 3, 1.5, 1.5)
     p.end()
     return image
 
@@ -191,7 +201,8 @@ class Reader(QWidget):
         super().__init__()
         self.setWindowTitle(NAME)
         self.setWindowIcon(QIcon(mark()))
-        self.resize(1080, 720)
+        view = self.screen().availableGeometry()
+        self.resize(min(1090, view.width()-20), min(740, view.height()-45))
         self.pack = pack
         self.ready = False
         self.job = self.result = self.doc = None
@@ -200,7 +211,16 @@ class Reader(QWidget):
         self.dark = False
         self.closing = False
         self.zoom = 12
-        main = QVBoxLayout(self)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QScrollArea.Shape.NoFrame)
+        body = QWidget()
+        body.setMinimumSize(780, 595)
+        scroll.setWidget(body)
+        outer.addWidget(scroll)
+        main = QVBoxLayout(body)
         main.setContentsMargins(20, 15, 20, 16)
         main.setSpacing(12)
         top = QHBoxLayout()
@@ -211,12 +231,29 @@ class Reader(QWidget):
         top.addWidget(label(NAME, "title"))
         top.addStretch()
         self.theme = button("Dark mode", self.toggle)
+        self.help_btn = QPushButton("Help")
+        menu = QMenu(self.help_btn)
+        guide = menu.addAction("Offline guide")
+        guide.setShortcut("F1")
+        guide.triggered.connect(self.help_center)
+        self.addAction(guide)
+        menu.addAction("About " + NAME).triggered.connect(self.about)
+        self.help_btn.setMenu(menu)
         for b in (button("A−", lambda: self.scale(-1), "Ctrl+-"),
                   button("A+", lambda: self.scale(1), "Ctrl+="), self.theme,
-                  button("About", self.about)):
+                  button("Settings", self.settings, "Ctrl+,"), self.help_btn):
             top.addWidget(b)
         main.addLayout(top)
-        main.addWidget(label("Local CPU processing   •   No scan history   •   English only", "accent"))
+        info = QHBoxLayout()
+        info.addWidget(label("Offline CPU   /   No history   /   English", "accent"), 1)
+        self.counts = label("0 words   ·   0 characters")
+        self.counts.setAccessibleName("Preview size")
+        self.counts.setWordWrap(False)
+        info.addWidget(self.counts)
+        main.addLayout(info)
+        self.count_timer = QTimer(self)
+        self.count_timer.setSingleShot(True)
+        self.count_timer.timeout.connect(self.update_counts)
         actions = QHBoxLayout()
         self.open_btn = button("Open file", self.open_doc, "Ctrl+O")
         self.pack_btn = button("Model folder", self.choose_pack)
@@ -225,7 +262,8 @@ class Reader(QWidget):
         self.go = button("Analyze", self.analyze, "Ctrl+Return")
         self.go.setObjectName("primary")
         self.cancel = button("Cancel", self.stop, "Esc")
-        for widget in (self.open_btn, self.pack_btn, self.clear_btn):
+        self.paste_btn = button("Paste", self.paste)
+        for widget in (self.open_btn, self.paste_btn, self.pack_btn, self.clear_btn):
             actions.addWidget(widget)
         actions.addStretch()
         for widget in (self.review_btn, self.go, self.cancel):
@@ -256,6 +294,7 @@ class Reader(QWidget):
         self.rows = QListWidget()
         self.rows.setAccessibleName("Selection or results. Choose an item to jump.")
         self.rows.setWordWrap(True)
+        self.rows.setMinimumHeight(94)
         self.rows.currentRowChanged.connect(self.jump)
         self.rows.itemChanged.connect(self.remember_choice)
         self.reset_btn = button("Reset selection", self.reset_selection)
@@ -289,6 +328,11 @@ class Reader(QWidget):
         self.setStyleSheet(f"""
             QWidget {{ background: {bg}; color: {ink}; }}
             QLabel#title {{ font-size: 17pt; font-weight: bold; }}
+            QMenu {{ padding: 6px; border: 1px solid {edge}; }}
+            QMenu::item {{ padding: 8px 16px; }}
+            QMenu::item:selected {{ background: {selected}; }}
+            QPushButton::menu-indicator {{width: 0px;}}
+            QTextBrowser {{ padding: 14px; background: {paper}; border-radius: 8px; }}
             QLabel#heading {{ font-size: 14pt; font-weight: bold; }}
             QLabel#accent {{ color: {accent}; font-weight: bold; }}
             QPushButton, QLineEdit, QComboBox, QPlainTextEdit, QListWidget {{
@@ -300,7 +344,9 @@ class Reader(QWidget):
                 border: 2px solid {accent}; }}
             QListWidget::item {{ padding: 7px 3px; border-bottom: 1px solid {edge}; }}
             QListWidget::item:selected {{background:{selected};color:{ink};}}
-            QCheckBox::indicator:unchecked {{border: 1px solid {accent}; border-radius: 2px; background: {paper};}}
+            QListWidget::indicator, QCheckBox::indicator {{width: 14px; height: 14px;}}
+            QListWidget::indicator:unchecked, QCheckBox::indicator:unchecked {{
+                border: 1px solid {accent}; border-radius: 2px; background: {paper};}}
             QProgressBar {{text-align:center;}} QProgressBar::chunk {{background: #33877b;}}
         """)
         self.theme.setText("Light mode" if self.dark else "Dark mode")
@@ -313,6 +359,65 @@ class Reader(QWidget):
     def toggle(self):
         self.dark = not self.dark
         self.style_reader()
+
+    def paste(self):
+        self.reader.paste()
+        self.reader.setFocus()
+
+    def update_counts(self):
+        text = self.reader.toPlainText()
+        self.counts.setText(f"{word_count(text):,} words   ·   {len(text):,} characters")
+
+    def settings(self):
+        panel = QDialog(self)
+        panel.setWindowTitle("Session settings")
+        layout = QVBoxLayout(panel)
+        layout.addWidget(label("Reading preferences", "heading"))
+        layout.addWidget(label("These settings last until you close the reader."))
+        dark = QCheckBox("Dark mode")
+        dark.setChecked(self.dark)
+        dark.toggled.connect(lambda checked: self.toggle() if checked != self.dark else None)
+        layout.addWidget(dark)
+        layout.addWidget(label("Manuscript text size"))
+        size = QSpinBox()
+        size.setAccessibleName("Manuscript size in points")
+        size.setRange(9, 28)
+        size.setValue(self.zoom)
+        size.valueChanged.connect(lambda n: self.scale(n-self.zoom))
+        layout.addWidget(size)
+        layout.addWidget(label("Offline processing and history protection are always on."))
+        layout.addWidget(button("Done", panel.accept))
+        panel.exec()
+        panel.deleteLater()
+
+    def help_center(self):
+        panel = QDialog(self)
+        panel.setWindowTitle(NAME + "  /  Offline guide")
+        panel.resize(min(self.width(), 820), min(self.height(), 620))
+        layout = QVBoxLayout(panel)
+        chapters = QComboBox()
+        chapters.setAccessibleName("Guide chapter")
+        text = QTextBrowser()
+        text.setOpenLinks(False)
+        text.setOpenExternalLinks(False)
+        text.setAccessibleName("Offline manual")
+        layout.addWidget(chapters)
+        layout.addWidget(text)
+        layout.addWidget(button("Close", panel.accept))
+        folder = ROOT / "help" if (ROOT / "help").is_dir() else ROOT / "docs"
+        files = sorted(folder.glob("[0-9][0-9]-*.md"))
+        for path in files:
+            chapters.addItem(path.stem.replace("-", " ").title())
+        def show(index):
+            try:
+                text.setMarkdown(files[index].read_text("utf-8"))
+            except (IndexError, OSError, UnicodeError):
+                text.setPlainText("Help files missing. Restore the complete reader folder. "
+                                  "Open a document, review the selection and choose Analyze.")
+        chapters.currentIndexChanged.connect(show)
+        show(0)
+        panel.exec()
+        panel.deleteLater()
 
     def about(self):
         QMessageBox.information(self, NAME, f"{NAME}   {VERSION}\n{SPEC['name']}  •  English\n"
@@ -336,7 +441,7 @@ class Reader(QWidget):
     def buttons(self):
         idle = self.job is None
         has_text = not self.reader.document().isEmpty()
-        for btn in (self.open_btn, self.pack_btn, self.clear_btn):
+        for btn in (self.open_btn, self.paste_btn, self.pack_btn, self.clear_btn):
             btn.setEnabled(idle)
         self.go.setEnabled(idle and has_text and self.ready)
         self.review_btn.setEnabled(idle and has_text)
@@ -439,6 +544,11 @@ class Reader(QWidget):
         self.preview()
 
     def edited(self):
+        if self.reader.document().isEmpty():
+            self.count_timer.stop()
+            self.update_counts()
+        else:
+            self.count_timer.start(220)
         # A new revision owns a fresh span map, even when the new file is identical.
         self.choices = {}
         self.excerpts.setChecked(False)

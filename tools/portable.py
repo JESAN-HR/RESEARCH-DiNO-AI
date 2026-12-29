@@ -15,7 +15,9 @@ SITE = Path(sysconfig.get_path("purelib"))
 RUNTIME = DEST / "runtime"
 
 
-def build():
+def build(destination=DEST, *, with_model=False, packages=None):
+    DEST = destination
+    RUNTIME = DEST / "runtime"
     assert sys.platform == "win32" and sys.version_info[:2] == (3, 12)
     assert SITE.is_relative_to(ROOT / ".venv")
     DEST.mkdir(parents=True, exist_ok=False)
@@ -33,7 +35,8 @@ def build():
                "pywin32-ctypes", "psutil", "duckdb", "onnxruntime", "protobuf", "flatbuffers"}
     inventory = []
     for dist in distributions(path=[str(SITE)]):
-        if dist.name.lower().replace("_", "-") in exclude:
+        key = dist.name.lower().replace("_", "-")
+        if key in exclude or (packages is not None and key not in packages):
             continue
         inventory.append(f"{dist.name} {dist.version}")
         for entry in dist.files or ():
@@ -50,13 +53,21 @@ def build():
         "Python license in runtime/LICENSE.txt. Redistribution review remains open.\n\n"
         + "\n".join(sorted(inventory)), encoding="utf-8")
     (RUNTIME / "python312._pth").write_text(".\nDLLs\nLib\npackages\n..\n", encoding="ascii")
-    copytree(ROOT / "src/research_dino_a", DEST / "research_dino_a", ignore=ignore_patterns("__pycache__"))
+    # Do not carry stray developer files, credentials or research datasets into the reader.
+    source = ROOT / "src/research_dino_a"
+    (DEST / "research_dino_a").mkdir()
+    for module in [*source.glob("*.py"), source / "registry.json"]:
+        copy2(module, DEST / "research_dino_a" / module.name)
+    # Make the app-local MSVC libraries available to workers before Qt is imported.
+    for library in (RUNTIME / "packages/PySide6").glob("*140*.dll"):
+        if not (RUNTIME / library.name).exists():
+            copy2(library, RUNTIME / library.name)
     for filename in ("PRIVACY.md", "README.md", "docs/MODELS.md", "LICENSE"):
         copy2(ROOT / filename, DEST / Path(filename).name)
     (DEST / "Start.cmd").write_text(
         '@echo off\nsetlocal DisableDelayedExpansion\ncd /d "%~dp0"\n'
         'start "" "runtime\\pythonw.exe" -B -m research_dino_a\n', encoding="ascii")
-    if "--local-model" in sys.argv:
+    if with_model:
         folder = validate(DEFAULT)
         dest = DEST / "models/desklib"
         dest.mkdir(parents=True)
@@ -67,4 +78,4 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    build(with_model="--local-model" in sys.argv)
