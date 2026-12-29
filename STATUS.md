@@ -1,0 +1,25 @@
+# RESEARCH-DiNO-A! handoff · v0.2.0
+
+**Corrected Windows development build. Research thresholds only, no deployed percentage.** Run `.\dist\research-dino-a-0.2.0\Start.cmd` from the workspace. The previous portable build and all previous reports are unchanged. Do not rely on v0.1.0 exclusions. Its old full exports may contain unchecked text.
+
+## Review and verification
+
+- Read the independent review and added tests/test_repeat.py before changing production. `$env:QT_QPA_PLATFORM='offscreen'` and `.\scripts\test.ps1 tests/test_repeat.py --tb=short` initially reproduced 3 failures, 1 pass. Old counts were 113 analyzed / 16 excluded, then 128 / 1. Re-review restored the unchecked paragraph and the full PDF exposed it. Summary-only was safe.
+- Fixed reader state, scan windows, source labels, consent, reports, CLI and versioned packaging. The intermediate state fix gave 113 / 16 both times. Now both scans give **112 / 17** out of 129. Unchecked note 15, heading 1 and insufficient local evidence 1. Scored source [0, 678) covers pages 1–2 and paragraphs 1–2. The tokenizer probe saw no note or excluded context. All 13 repeat and privacy regression tests passed.
+- `.\.venv\Scripts\python.exe tools/reference.py` produced the same 0.3575449288 on the pinned upstream reference and CPU adapter. Python 3.12.16, torch 2.9.1+cpu, Ryzen 5 3400G, Desklib Academic v1.01 FP32 at fe9b4da50ee2cca5c877d607640681609170e363. No classifier, weight, threshold or ensemble change.
+- `.\scripts\build.ps1 -LocalModel` created the versioned build. `$env:QT_SCALE_FACTOR='1.25'` and `.\dist\research-dino-a-0.2.0\runtime\python.exe -B tools/repeat_portable.py output/pdf/review-0.2.0` completed real, identical repeat scans from the isolated Windows runtime, both PDF modes, session clearing and zero intercepted Python network attempts. Omit the output argument to rerun without retaining any reports. Both pages were rendered via pdftoppm and inspected. The launcher is local only.
+- With unsynced per-run TEMP and TMP and QT_SCALE_FACTOR=1.25, `.\scripts\test.ps1 --tb=short` passed 49, failed 0, skipped 0, two SWIG deprecation warnings. Native light and dark layout inspected using an instrumented synthetic UI test. `.\dist\research-dino-a-0.2.0\runtime\python.exe -B tools/offline_document.py` processed the updated privacy notice as 831 analyzed, 4 excluded, 3 scored passages, zero Python network attempts. Also verified the named v0.2.0 Start.cmd window and graceful close.
+- Verification is on the developer PC. Native packet capture, fresh disconnected Windows without Python or cache, sustained process stability and weight/runtime redistribution review remain open. The earlier v0.1.0 native crash in torch_cpu.dll motivated isolated inference. No installer or public release.
+
+## Research
+
+The [pilot plan](docs/STUDY-PLAN.md) was written before held-out scoring. Separate public-source setup, leakage checks and evaluation are in scripts/prepare-study.ps1, scripts/prepare-articles.ps1, tools/study_data.py, tools/pipeline.py, tools/study.py, tools/evaluate.py and tools/study_report.py. The original 12 inspected SciDet papers are excluded. No private drafts used. See [evaluation](docs/EVALUATION.md) for the protocol, prior measurements and open limitations. No deployed calibration or validated flagged percentage.
+
+### Measured research results
+
+- Run `.\scripts\prepare-study.ps1` and `.\scripts\prepare-articles.ps1` only for a new unsynced cache. The completed study ran `.\.venv\Scripts\python.exe -m tools.study audit`, then `calibrate` and `test` as separate processes, then `.\.venv\Scripts\python.exe -m tools.pilot_tables`. Zero intercepted Python networking attempts during calibration and test. No overlapping groups or exact/near matches found in 20,156 comparisons. SciDet author identities and possible training overlap remain unknown.
+- Frozen research cutoffs used 100 independent 2015 PLOS controls. False alarms on 40 other abstract controls were 0 and 1 at the 1% and 5% targets. On complete article extracts, 0 and 1 of three papers respectively had a false flag.
+- Both cutoffs detected 19/38 scored AI passages in the matched cohort, with 0/45 human positives. Recall 50%, paper-bootstrap 95% interval 34.21–67.57%. Notes 0/18, topic 19/20. Generator and task are confounded. The table rule removed ten inputs containing vertical bars (1,444 words). Inspect [coverage and subgroup tables](docs/PILOT-DETAILS.md) before interpreting any rate.
+- These are independent exploratory pilot measurements, not validated population estimates. Keep the app percentage unavailable. Older synthetic arithmetic and speed checks remain separate. No new model comparison, ensemble or quantization.
+
+**Next work** — design a separate development set crossing generators and writing tasks. Test table detection with mathematical notation, measure exclusions and revalidate on untouched, rights-cleared data. Do not reuse the inspected papers for tuning. Continue clean disconnected Windows testing and notices review. No publish or push.

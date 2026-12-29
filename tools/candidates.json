@@ -1,0 +1,47 @@
+{
+  "tiny": {
+    "name": "Tamarillo Tiny EN",
+    "url": "https://huggingface.co/Tamarillo/ai-text-forensics-guard-tiny-en",
+    "revision": "a89177a27ccd81b17a49af0f3fd8a5ffcf8388e6",
+    "license": "Apache-2.0 card metadata",
+    "format": "ONNX FP32",
+    "backend": "CPUExecutionProvider",
+    "language": "en",
+    "tokenizer": "tokenizers JSON",
+    "max_tokens": 2048,
+    "labels": [
+      "human",
+      "AI-generated"
+    ],
+    "calibration": null,
+    "bundling": "excluded, research only",
+    "files": {
+      "README.md": "8fa4a6f61b3d33d8c3b99202ff8cb872df69ee40958f97cf19171ff35b4aa745",
+      "tokenizer.json": "c4d6854a74370769dcf674360468feb68f80d5c14ab4e9ebe388914f1e646a34",
+      "onnx/model.onnx": "c4287450fccafc6fa40c33db7408ebeea88f580eadcaba1114c662b92b6211cd"
+    }
+  },
+  "ettin": {
+    "name": "GPTTrace Ettin 150M v5e",
+    "url": "https://huggingface.co/nakas/gpttrace-ettin150-text-v5e",
+    "revision": "9dadc95474b74a7be285866203788a6568b3c216",
+    "license": "CC BY-SA 4.0 card metadata",
+    "format": "ONNX INT8",
+    "backend": "CPUExecutionProvider",
+    "language": "en",
+    "tokenizer": "tokenizers JSON + GPTTrace normalization",
+    "max_tokens": 512,
+    "labels": [
+      "human",
+      "AI-generated"
+    ],
+    "calibration": null,
+    "bundling": "excluded, research only",
+    "files": {
+      "README.md": "9d260b18d29a421ba5ba7588287abfa3fceaca3259f62f08609d41fdbd1aff22",
+      "tokenizer.json": "ca870c678352403d107496dc78899fa666ed0f56fef63e88ae398fafe5d78c45",
+      "onnx/model_quantized.onnx": "7614677d23d9f15595fe0b1a0a824260039a78bf05a62400fdde1724150f5ec9"
+    }
+  }
+}
+

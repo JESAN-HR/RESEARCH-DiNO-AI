@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.2.0 · local review build
+
+- Retain manual inclusions and exclusions by revision and source offsets, including repeated scans, re-review, cancellation and retry.
+- Withhold excluded excerpts by default, require separate one-export consent, keep summaries free of manuscript text and warn on likely synced destinations. Older exports are untouched.
+- Show source ranges, the experimental legend, versions and safe section labels. Withhold tiny isolated findings and count eligible neighboring context only once.
+- Build into a versioned destination. Add a portable real CPU repeat-scan check and synthetic regression tests, including two-column PDF extraction.
+- Run research evaluation through the desktop scan pipeline, check split leakage and freeze research-only thresholds before testing. No app percentage or model change.
+
+## 0.1.0 · local development
+
+- Added pinned Desklib Academic CPU reference and adapter, local model validation and developer setup.
+- Added TXT and stdin scans, incremental token-budget windows, editable paragraph eligibility, unique-word accounting and experimental output without a threshold.
+- Added native light and dark readers, local model-folder selection, preview, cancellation, passage navigation, PDF export and session clearing.
+- Added isolated PDF and DOCX parsing, malformed file checks and synthetic privacy tests.
+- Isolated CPU inference in a child process after a native runtime crash. Added cancellation cleanup and local drive checks.
+- Added the local Windows runtime builder, portable smoke test, research-only comparison tools and CPU timing commands.

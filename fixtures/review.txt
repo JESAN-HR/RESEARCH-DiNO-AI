@@ -1,0 +1,19 @@
+# Synthetic example for testing the reader
+
+This fictional classroom exercise illustrates how to plan an evaporation study. No measurements were taken. The description gives students a short manuscript to review while disconnected from the internet. It includes section headings and a sample reference so that readers can check which words the application leaves out of its analysis.
+
+Methods
+
+Set two trays of equal size beside a window. Fill both from the same jug and mark their starting water levels. Cover one tray with a raised screen that shades the surface without touching the water. Leave a gap between the trays so the screen does not shade the exposed one. Record the mass of each tray before the first observation and mark its position on a sketch. At each visit, note any changes in sunlight or airflow.
+
+Discussion
+
+The window creates a practical problem for the comparison. A warm patch of sun may fall across one end of the bench throughout the morning, then move to the other end at midday. A second trial with the positions reversed would help students decide whether the same pattern follows the shade screen. It would also give them a reason to distinguish a difference between two trays from an effect that persists across several trials.
+
+Conclusion
+
+The exercise leaves an open question for the next class. How could the students change the design to learn whether moving air matters as much as shade? Each group should propose a way to vary airflow, describe how it would check the new conditions and explain which observations might alter its conclusion.
+
+References
+
+Fictional classroom worksheet for a synthetic example.

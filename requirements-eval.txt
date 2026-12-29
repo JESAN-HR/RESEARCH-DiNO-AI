@@ -1,0 +1,4 @@
+duckdb==1.4.4
+onnxruntime==1.24.3
+protobuf==7.37.1
+flatbuffers==26.12.11
