@@ -6,6 +6,7 @@
 
 ## Documentation for v0.3.0
 
+- Explain the [detection results](DETECTION-PERFORMANCE.md) by task and generator, including the distinction between passage recall and the share of a manuscript written by AI.
 - Add downloadable guides, standalone offline help, synthetic PDF examples and reader screenshots to the source repository. The README now shows matched outcomes by writing task and generator. Private builds and working reports remain ignored.
 
 ## 0.3.0 · private Windows development build

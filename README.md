@@ -10,7 +10,7 @@
   <a href="docs/01-QUICK-START.md">Quick start</a> ·
   <a href="docs/guides/User-Manual.pdf">User manual</a> ·
   <a href="docs/examples/full.pdf">Sample report</a> ·
-  <a href="docs/CROSSED-RESULTS.md">Evaluation</a> ·
+  <a href="DETECTION-PERFORMANCE.md">Detection performance</a> ·
   <a href="PRIVACY.md">Privacy</a>
 </p>
 
@@ -66,7 +66,9 @@ In the v0.3.0 pilot, two generators performed the same four tasks on 16 matched 
 | Rewrite a passage | 1 / 16 | 4 / 16 |
 | Continue a passage | 9 / 16 | 16 / 16 |
 
-Each group counts once if any analyzed passage in that condition crossed the cutoff. Across all tasks the model flagged **57 of 132 machine-generated passages** and **0 of 17 human passages**. The human sample is too small to establish a reliable false-alarm rate. The model missed many drafts written from research notes. Never use a response alone to make an academic or disciplinary decision.
+Each group counts once if any analyzed passage in that condition crossed the cutoff. Across all tasks the model flagged **57 of 132 AI-assisted passages (43.18% recall)** and **0 of 17 human passages**. The human sample is too small to establish a reliable false-alarm rate. The model missed 27 of 32 drafts written from research notes. Never use a response alone to make an academic or disciplinary decision.
+
+[How much AI writing did RESEARCH-DiNO-A! detect?](DETECTION-PERFORMANCE.md) See percentages by writing task and generator, and learn why the app cannot estimate the AI-written share of a paper.
 
 Read the [study design](docs/CROSSED-PLAN.md), [results and confidence intervals](docs/CROSSED-RESULTS.md), [methodology](docs/10-DETECTION-METHODOLOGY.md) and [evaluation history](docs/EVALUATION.md).
 

@@ -2,6 +2,12 @@
 
 **Final engineering review closed on 30 December 2026. Feature development frozen at v0.3.0.** See the [final report and manual checklist](FINAL-REPORT.md). Hold v1.0.0 pending clean disconnected Windows acceptance and exact asset and notice clearance. No new release, installation on this host or change to the detector, application, build scripts or original packages.
 
+## Detection performance documentation
+
+The [plain-language results](DETECTION-PERFORMANCE.md) summarize the frozen v0.3.0 study. Recheck with `.\.venv\Scripts\python.exe -B -m tools.crossed_tables` from the prepared checkout and `git diff --check`. The task table counts 128 drafts. Passage recall uses 132 passages. No new inference, calibration or application changes.
+
+The frozen tables reproduced successfully. Checks passed for 12 task percentages, two cutoffs, the recall interval and 87 local references across 33 Markdown files. The original checksum list below belongs to the engineering freeze. README.md, CHANGELOG.md and STATUS.md have since changed. Use the original snapshot for those three entries because Git can also normalize line endings.
+
 ## Final verification · working tree based on b24847b
 
 - The existing job `all-dmotq2me` passed extraction-only verification on a byte-identical temporary copy of Setup. Intentional exit 1, fresh marker matched the launcher hash, no per-user uninstall entry before or after. The original setup SHA-256 remained unchanged. The portable inventory matched all 21,650 files with no extras. The project verifier passed again after testing. Both sets of eight Desklib files matched the registry. The packaged application modules and all 16 guide chapters matched source after line-ending normalization.
