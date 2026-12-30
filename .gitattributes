@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve the exact file bytes of reviewed guides, reports and screenshots.
+docs/**/*.pdf binary
+docs/**/*.png binary
+docs/help/index.html text eol=lf linguist-generated=true

@@ -79,3 +79,20 @@ reports/
 !/requirements-eval.txt
 !/fixtures/demo.txt
 !/fixtures/review.txt
+
+# Only the reviewed public copies belong in the presentation folders.
+# Keep the working output, private reports and release packages ignored.
+/docs/assets/*
+/docs/screenshots/*
+/docs/guides/*
+/docs/examples/*
+/docs/help/*
+!/docs/assets/brand.png
+!/docs/screenshots/selection.png
+!/docs/screenshots/analysis.png
+!/docs/guides/Complete-Guide.pdf
+!/docs/guides/User-Manual.pdf
+!/docs/guides/Developer-Guide.pdf
+!/docs/examples/full.pdf
+!/docs/examples/summary.pdf
+!/docs/help/index.html

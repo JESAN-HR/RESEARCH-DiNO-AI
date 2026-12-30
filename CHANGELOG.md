@@ -1,5 +1,9 @@
 # Changelog
 
+## Documentation for v0.3.0
+
+- Add downloadable guides, standalone offline help, synthetic PDF examples and reader screenshots to the source repository. The README now shows matched outcomes by writing task and generator. Private builds and working reports remain ignored.
+
 ## 0.3.0 · private Windows development build
 
 - Add the x64 windowed launcher, icon, versioned portable and per-user Inno Setup packaging. Verify a temporary extraction without installing the application.

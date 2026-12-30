@@ -1,44 +1,82 @@
-# RESEARCH-DiNO-A!
+<p align="center">
+  <img src="docs/assets/brand.png" width="88" height="88" alt="">
+</p>
+<h1 align="center">RESEARCH-DiNO-A!</h1>
+<p align="center">
+  An experimental AI writing detector for English drafts, papers and research notes.<br>
+  <strong>Windows x64 · CPU only · Offline after setup</strong>
+</p>
+<p align="center">
+  <a href="docs/01-QUICK-START.md">Quick start</a> ·
+  <a href="docs/guides/User-Manual.pdf">User manual</a> ·
+  <a href="docs/examples/full.pdf">Sample report</a> ·
+  <a href="docs/CROSSED-RESULTS.md">Evaluation</a> ·
+  <a href="PRIVACY.md">Privacy</a>
+</p>
 
-Review English writing on your Windows computer. The reader has no account, subscription, word quota or daily limit. It processes text locally on CPU and keeps scan history off.
+Review a draft on your own computer. Choose which paragraphs to analyze, see the model's response beside the original text and export a PDF. No account, subscription, API key, dedicated GPU or usage quota is required.
 
-**Experimental.** The detector can be wrong in either direction. A raw value measures how strongly a passage triggers the model's AI-generated label. It cannot tell you how much of a paper was written by AI or prove authorship, originality or misconduct. Flagged percentages remain unavailable. The research pilot does not provide a validated decision threshold.
+**v0.3.0 is available as source code.** The Windows installer and model weights are outside this repository. [Set up the source](#prepare-a-new-developer-machine) or [explore the guides](#guides-and-example-reports) without installing anything.
 
-## Start here for v0.3.0
+![Dark mode results showing two analyzed passages, two excluded headings and no flagged percentage](docs/screenshots/analysis.png)
 
-**Source repository.** The private Windows package is built separately. Its runtime and model are intentionally absent from Git. New developers should start with [setup](docs/04-DEVELOPER-SETUP.md). For a prepared package see the [quick start](docs/01-QUICK-START.md), [installation guide](docs/02-INSTALLATION-GUIDE.md), [user manual](docs/03-USER-MANUAL.md) and [offline operation](docs/07-OFFLINE-USAGE.md).
+*The screenshots and reports use synthetic classroom examples. Amber marks analyzed text and gray marks exclusions. Neither color establishes authorship.*
 
-The [crossed diagnostic](docs/CROSSED-PLAN.md) tests two generators on identical writing tasks. Drafting from notes remains particularly difficult. Never make an academic decision from these responses. See [evidence](docs/11-EVALUATION-RESULTS.md) and [methodology](docs/10-DETECTION-METHODOLOGY.md).
+## Review a draft
 
-## Open the local test build
+1. **Import or paste.** Open a UTF-8 TXT file, a DOCX document or a PDF with selectable text. Check that paragraphs, formulas and columns appear in the right order.
+2. **Review selection.** Uncheck any paragraphs to omit them from the model input and its surrounding context. Repeating a scan preserves your choices. Editing the draft, opening a file or clearing the session starts a new selection.
+3. **Analyze.** Follow progress or cancel at any time. Select a result to jump to its source. An isolated passage needs at least 20 words of eligible local context. Withheld passages show a reason.
+4. **Export or clear.** Full reports include analyzed excerpts. Excluded excerpts stay out unless you explicitly include them for that export. **Summary only** omits all excerpts and original headings. **Clear** discards the session.
 
-1. In the completed build folder under `dist\v0.3.0`, double-click `portable\RESEARCH-DiNO-A.exe` or use `portable\Start.cmd`. Keep the whole portable folder together. Setup in the offline folder is a separate option for a disposable test machine. The private build is unsigned and has not been cleared for redistribution.
-2. Wait for **Verified**. Paste an English draft or choose **Open file** for UTF-8 TXT, DOCX or a PDF with selectable text. The file chooser accepts a local folder address. Double-click a folder to enter it.
-3. Choose **Review selection**. Check reading order, columns, paragraph breaks and exclusions. Checked paragraphs are candidates for analysis. Unchecked text stays out of the model, including neighboring context. Repeat scans keep your choices. **Reset selection** restores defaults. Editing text, opening a file or clearing starts a new selection.
-4. Choose **Analyze**. The first scan may take a while as the CPU model starts. Use **Cancel** to stop. Amber marks analyzed passages, gray marks exclusions. Select a row to jump to its source. Neither color establishes authorship. Locations span the original preview pages and paragraphs. An isolated passage needs at least 20 words of eligible local context. Very short passages may be withheld, with a reason.
-5. Use **Export PDF** with a new filename. The default full report leaves out excluded excerpts. **Include excluded excerpts this time** explicitly adds them back, including manually unchecked text, for one export. **Summary only** omits all excerpts and original headings. Choose **Clear** to discard the session.
+<details>
+<summary><strong>See paragraph selection in light mode</strong></summary>
 
-**Older reports may contain unchecked text.** The v0.1.0 and v0.2.0 folders are preserved. Treat v0.1.0 reports as sensitive. The app never edits existing reports. Press F1 for the guide or use Settings for session-only preferences.
+![Light mode preview with prose selected and the Methods and Results headings unchecked](docs/screenshots/selection.png)
 
-**Protect your draft.** Use a local folder outside OneDrive or other sync services for sensitive work and reports. The app cannot prevent an operating system, clipboard manager or cloud service from copying files. Read [privacy limits](PRIVACY.md).
+Choose **Reset selection** to restore the automatic exclusions. Press **F1** for offline help or open **Settings** to change the text size and theme for this session.
 
-If **Model unavailable** appears, choose **Model folder**, enter the complete `desklib` folder from a trusted local copy or USB drive, and select **Use model folder**. Keep the drive connected. This selection lasts for the session. For subsequent launches place the verified folder under `models\desklib` beside Start.cmd. The app never downloads replacements.
+</details>
 
-## Run from this workspace
+## Guides and example reports
 
-In PowerShell at the project root with the environment already set up, run `.\scripts\run.ps1`. Use Ctrl+O to open, Ctrl+R to review, Ctrl+Enter to analyze, Esc to cancel, Ctrl+S to export and Ctrl+Shift+Delete to clear. A− and A+ scale the manuscript text.
+Choose a PDF to preview it on GitHub. Use the download button in the file view to keep a copy.
 
-```powershell
-.\scripts\run.ps1 fixtures\demo.txt
-.\scripts\test.ps1
-.\.venv\Scripts\python.exe tools\reference.py
-```
+| Guide | What it covers |
+| --- | --- |
+| [User manual · 15 pages](docs/guides/User-Manual.pdf) | Opening a document, checking exclusions, reading results and protecting drafts |
+| [Developer guide · 16 pages](docs/guides/Developer-Guide.pdf) | Preparing the environment, verifying the model, running tests and building for Windows |
+| [Complete guide · 21 pages](docs/guides/Complete-Guide.pdf) | All 16 chapters, illustrated walkthroughs, architecture and troubleshooting |
+| [Offline help · HTML](docs/help/index.html) | Download the raw file and open it locally in a browser. The screenshots are embedded. |
 
-The first command prints a synthetic scan to the console. For a new PDF add `--pdf review.pdf` and optionally `--summary-only`. Use `--exclude-paragraph 3` to omit the third nonblank preview paragraph. Repeat the option for more selections. Only `--include-excluded` enables excluded excerpts in a full CLI report. The GUI asks for confirmation before saving to a recognized sync folder. The CLI warns on stderr and continues. Use `-` for UTF-8 standard input. The terminal can retain results.
+Compare the [full PDF report](docs/examples/full.pdf) and the [summary-only PDF](docs/examples/summary.pdf) from the same synthetic scan. Both account for 112 analyzed and 17 excluded words. Only the full report includes analyzed excerpts.
+
+## What the detector can tell you
+
+The reader uses **Desklib Academic v1.01 FP32** on the CPU. A raw value measures how strongly a passage activates the model's AI-generated label. It cannot establish who wrote the text or how much AI assistance was involved. **Flagged percentages remain unavailable** because the research thresholds have not been independently validated for everyday use.
+
+In the v0.3.0 pilot, two generators performed the same four tasks on 16 matched source papers across eight disciplines. At the research cutoff targeting a 5% false-positive rate on a separate calibration sample, the detector flagged the following numbers of source groups.
+
+| Task | DeepSeek | Qwen |
+| --- | ---: | ---: |
+| Draft from notes | 0 / 16 | 5 / 16 |
+| Generate from a topic | 6 / 16 | 16 / 16 |
+| Rewrite a passage | 1 / 16 | 4 / 16 |
+| Continue a passage | 9 / 16 | 16 / 16 |
+
+Each group counts once if any analyzed passage in that condition crossed the cutoff. Across all tasks the model flagged **57 of 132 machine-generated passages** and **0 of 17 human passages**. The human sample is too small to establish a reliable false-alarm rate. The model missed many drafts written from research notes. Never use a response alone to make an academic or disciplinary decision.
+
+Read the [study design](docs/CROSSED-PLAN.md), [results and confidence intervals](docs/CROSSED-RESULTS.md), [methodology](docs/10-DETECTION-METHODOLOGY.md) and [evaluation history](docs/EVALUATION.md).
+
+## Privacy and offline use
+
+The reader processes text locally without manuscript uploads, telemetry, scan history or training on your drafts. The complete preview goes to a local worker to preserve source positions. Only selected text reaches the classifier. After the initial developer downloads, the reader works with verified local files and never fetches replacements.
+
+Keep sensitive drafts and reports outside OneDrive and other synchronized folders. Clipboard utilities, operating system backups and exported files have their own privacy implications. **Older v0.1.0 reports may contain unchecked text.** Read the [privacy limits](PRIVACY.md) and [offline instructions](docs/07-OFFLINE-USAGE.md).
 
 ## Prepare a new developer machine
 
-Windows x64, Python 3.12 x64 and PowerShell. These setup steps need internet access. They are separate from the reader. Use `-Python` with an interpreter path if the Python launcher is unavailable.
+Use Windows x64, Python 3.12 x64 and PowerShell. The first two commands need internet access. Run them from the project root. See [developer setup](docs/04-DEVELOPER-SETUP.md) for prerequisites and the optional interpreter path.
 
 ```powershell
 .\scripts\setup.ps1
@@ -47,8 +85,35 @@ Windows x64, Python 3.12 x64 and PowerShell. These setup steps need internet acc
 .\scripts\run.ps1
 ```
 
-For a new private build, first run `.\scripts\prepare-compiler.ps1` once online. Then double-click `BUILD-WINDOWS.cmd` or run `.\scripts\build-all.ps1`. Each job creates a fresh folder in `dist\v0.3.0`. Look for BUILD.json before using the results. The [executable](docs/05-BUILD-EXECUTABLE.md) and [installer](docs/06-BUILD-INSTALLER.md) guides explain the separate commands.
+Wait for **Verified** before analyzing. If the model is unavailable, use **Model folder** to select a trusted, complete local `desklib` folder. See [model management](docs/08-MODEL-MANAGEMENT.md) and [troubleshooting](docs/13-TROUBLESHOOTING.md).
 
-See also [models](docs/08-MODEL-MANAGEMENT.md), [architecture](docs/09-ARCHITECTURE.md), [security](docs/12-PRIVACY-AND-SECURITY.md), [troubleshooting](docs/13-TROUBLESHOOTING.md), [updates](docs/14-UPDATE-AND-UNINSTALL.md), [release checks](docs/15-RELEASE-CHECKLIST.md) and [FAQ](docs/16-FAQ.md).
+<details>
+<summary><strong>Run a synthetic example and verify CPU inference</strong></summary>
 
-Original application code uses the [MIT license](LICENSE). External models, normalization material, runtime and libraries keep their own terms. See [models and notices](docs/MODELS.md), [evaluation evidence](docs/EVALUATION.md), [status](STATUS.md), [roadmap](ROADMAP.md) and [changes](CHANGELOG.md).
+```powershell
+.\scripts\run.ps1 fixtures\demo.txt
+.\.venv\Scripts\python.exe tools\reference.py
+```
+
+The first command prints a synthetic scan. Add `--pdf review.pdf` for a new report, `--summary-only` to omit excerpts or `--exclude-paragraph 3` to omit a preview paragraph. Only `--include-excluded` includes excluded excerpts in a full CLI report. Use `-` for UTF-8 standard input. A terminal can retain results. The CLI warns about recognized sync folders and continues.
+
+The reference command checks implementation agreement on a fixed example. It does not measure detection accuracy.
+
+</details>
+
+<details>
+<summary><strong>Build or open a private Windows package</strong></summary>
+
+Run `.\scripts\prepare-compiler.ps1` once while online. After preparation, double-click `BUILD-WINDOWS.cmd` or run `.\scripts\build-all.ps1`. Each job creates a new folder under `dist\v0.3.0`. Check `BUILD.json` before using the results.
+
+For a completed private build, keep the entire portable folder together and open `portable\RESEARCH-DiNO-A.exe`. The fallback is `portable\Start.cmd`. The unsigned installer in the offline folder still needs clean-machine testing and redistribution clearance.
+
+See [executable builds](docs/05-BUILD-EXECUTABLE.md), [installer builds](docs/06-BUILD-INSTALLER.md), [installation](docs/02-INSTALLATION-GUIDE.md), [updates and removal](docs/14-UPDATE-AND-UNINSTALL.md) and the [release checklist](docs/15-RELEASE-CHECKLIST.md).
+
+</details>
+
+## Project information
+
+[Architecture](docs/09-ARCHITECTURE.md) · [FAQ](docs/16-FAQ.md) · [Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+The original application code uses the [MIT license](LICENSE). Models, normalization material, libraries and runtime components retain their own terms. See the [model registry](docs/MODELS.md) and [third-party review](docs/THIRD-PARTY-REVIEW.md).

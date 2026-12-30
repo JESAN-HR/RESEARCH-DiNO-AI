@@ -1,6 +1,12 @@
 # RESEARCH-DiNO-A! handoff · v0.3.0
 
-**Private Windows engineering build verified on the development PC. Distribution blocked.** Base commit 019d8a9. Keep Desklib Academic v1.01 FP32 as the CPU reference. No calibrated percentage, public release, installation on the host or push. See the [development report](docs/V03-HANDOFF.md), [crossed study](docs/CROSSED-RESULTS.md), [license review](docs/THIRD-PARTY-REVIEW.md) and [next milestone](ROADMAP.md).
+**Private Windows engineering build verified on the development PC. Binary distribution blocked.** Base commit 019d8a9. Keep Desklib Academic v1.01 FP32 as the CPU reference. No calibrated percentage, public application release or installation on the host. See the [development report](docs/V03-HANDOFF.md), [crossed study](docs/CROSSED-RESULTS.md), [license review](docs/THIRD-PARTY-REVIEW.md) and [next milestone](ROADMAP.md).
+
+## Public documentation
+
+The [README](README.md) links to three v0.3.0 guides, two synthetic example reports, the app mark, two reader screenshots and a [standalone help file](docs/help/index.html). The PDF covers describe the private Windows build. This documentation update does not distribute the app, models or internal review bundles.
+
+All five PDFs and three PNGs matched their reviewed copies byte for byte. The standalone HTML embeds the two verified screenshots. Checked all 16 chapter links and 38 README links, anchors and images. Git exposed the nine intended files and ignored 17 example private paths in both case modes. Recheck with `git ls-files -ci --exclude-standard` (expect no output) and `git check-ignore --no-index -v output/other.md docs/examples/new.pdf docs/screenshots/other.png` (expect all three ignored). Keep the file-specific exceptions in .gitignore narrow. Do not stage the working output directory.
 
 ## Current build and reproducible checks
 
