@@ -2,6 +2,14 @@
 
 **Final engineering review closed on 30 December 2026. Feature development frozen at v0.3.0.** See the [final report and manual checklist](FINAL-REPORT.md). Hold v1.0.0 pending clean disconnected Windows acceptance and exact asset and notice clearance. No new release, installation on this host or change to the detector, application, build scripts or original packages.
 
+## Future CPU research handoff
+
+The local `NEXT-CODEX.md` describes a separate, optional experiment. The 90% notes-draft recall goal remains untested. No model or application changes.
+
+The local backup `output/research-dino-a-next-codex.zip` contains the 116 tracked files at `098bae7` plus `NEXT-CODEX.md`. Packaging initially stopped when the checkout advanced. The final ZIP uses the pinned source snapshot. All 117 entries matched byte for byte and passed ZIP integrity checks. Compare `Get-FileHash .\output\research-dino-a-next-codex.zip -Algorithm SHA256` with the adjacent `.zip.sha256` file.
+
+An extracted copy without Git history or model files passed 67 tests with zero failures. Two model-dependent tests and the opt-in compiler test skipped. To repeat with prepared dependencies, run from the extracted source root in PowerShell, set `$env:PYTHONPATH=(Resolve-Path .\src).Path`, `$env:QT_QPA_PLATFORM='offscreen'` and `$env:DINO_COMPILER_TEST='0'`, then run `python -B -m pytest -q --tb=short -ra` with the prepared Python 3.12 interpreter. This check used the existing developer dependencies. Fresh dependency installation and model downloads remain separate steps.
+
 ## Detection performance documentation
 
 The [plain-language results](DETECTION-PERFORMANCE.md) summarize the frozen v0.3.0 study. Recheck with `.\.venv\Scripts\python.exe -B -m tools.crossed_tables` from the prepared checkout and `git diff --check`. The task table counts 128 drafts. Passage recall uses 132 passages. No new inference, calibration or application changes.
