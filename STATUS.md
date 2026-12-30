@@ -2,6 +2,20 @@
 
 **Final engineering review closed on 30 December 2026. Feature development frozen at v0.3.0.** See the [final report and manual checklist](FINAL-REPORT.md). Hold v1.0.0 pending clean disconnected Windows acceptance and exact asset and notice clearance. No new release, installation on this host or change to the detector, application, build scripts or original packages.
 
+## Project showcase
+
+The [showcase](showcase/README.md) has six sections. It links to the reviewed guides, sample PDFs, screenshots, HTML manual and engineering records. The screenshots use a 171-word exercise. The export examples use a separate exercise with 112 analyzed and 17 excluded words. No reader, model or build changes.
+
+All 76 local showcase references passed. Re-rendering page one with Poppler reproduced the five PNG previews exactly. All eight plotted counts matched the frozen v0.3.0 table. The first offscreen chart inspection lacked fonts. Loading Segoe UI in the inspection process resolved that issue. The standalone help file has 16 working chapter targets and two embedded screenshots matching the reviewed originals.
+
+Run `git ls-files --cached --others --exclude-standard -- showcase output` to list the 13 showcase files and six build-history files. Both Git case modes blocked all 96 additional test paths. Recheck with `git check-ignore --no-index showcase/guides/draft.pdf showcase/private.md output/private.zip` and `git diff --check`. Keep local archives and unreviewed documents outside the showcase.
+
+## Windows build history
+
+The [build history](output/README.md) covers three preserved Windows builds. All 16 listed file hashes matched the packaged files. All eight Desklib assets verified in each build. The two synthetic v0.2.0 examples matched their originals byte for byte. Their rendered pages, metadata and decoded streams were checked against the reviewed examples. The v0.1.0 exports remain private.
+
+Recheck with `git ls-files -- output` and `git ls-files --others --exclude-standard -- output`. Expect the four history pages and two v0.2.0 examples in total. With Git case matching both enabled and disabled, only those six files passed the ignore rules across 43 files and 20 additional path probes. New versions need an explicit review. The underlying reader and release conditions did not change.
+
 ## Future CPU research handoff
 
 The local `NEXT-CODEX.md` describes a separate, optional experiment. The 90% notes-draft recall goal remains untested. No model or application changes.

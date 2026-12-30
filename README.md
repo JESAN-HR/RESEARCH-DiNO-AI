@@ -7,6 +7,7 @@
   <strong>Windows x64 · CPU only · Offline after setup</strong>
 </p>
 <p align="center">
+  <a href="showcase/README.md"><strong>Showcase</strong></a> ·
   <a href="docs/01-QUICK-START.md">Quick start</a> ·
   <a href="docs/guides/User-Manual.pdf">User manual</a> ·
   <a href="docs/examples/full.pdf">Sample report</a> ·

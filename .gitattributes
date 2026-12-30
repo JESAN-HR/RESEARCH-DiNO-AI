@@ -5,3 +5,4 @@
 docs/**/*.pdf binary
 docs/**/*.png binary
 docs/help/index.html text eol=lf linguist-generated=true
+showcase/**/*.png binary

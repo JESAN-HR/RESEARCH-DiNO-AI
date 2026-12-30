@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 435" width="880" height="435" role="img" aria-labelledby="title detail">
+  <title id="title">AI drafts detected by Desklib Academic v1.01 in the v0.3.0 pilot</title>
+  <desc id="detail">Each bar represents 16 drafts. Counts for DeepSeek and Qwen respectively were 0 and 5 from notes, 6 and 16 from a topic, 1 and 4 for rewriting, and 9 and 16 for continuation.</desc>
+  <rect width="880" height="435" fill="#102f47" rx="14"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="32" y="43" font-size="27" font-weight="bold" fill="#ffffff">How many drafts crossed the research cutoff?</text>
+    <text x="32" y="72" font-size="17" fill="#cbdce8">16 source papers per task and generator   ·   Desklib Academic v1.01   ·   CPU</text>
+    <g font-size="18" font-weight="bold">
+      <text x="32" y="115" fill="#cbdce8">Writing task</text>
+      <text x="260" y="115" fill="#65e2c6">DeepSeek</text>
+      <text x="570" y="115" fill="#ffc66a">Qwen</text>
+    </g>
+    <path d="M32 129H848 M32 187H848 M32 245H848 M32 303H848 M32 361H848" stroke="#39566a" stroke-width="1"/>
+    <g id="notes">
+      <text x="32" y="165" fill="#ffffff" font-size="19">Draft from notes</text>
+      <rect x="260" y="149" width="208" height="20" rx="4" fill="#304c61"/>
+      <rect x="260" y="149" width="0" height="20" rx="4" fill="#65e2c6"/>
+      <text x="482" y="165" fill="#ffffff" font-size="19" font-weight="bold">0/16</text>
+      <rect x="570" y="149" width="208" height="20" rx="4" fill="#304c61"/>
+      <rect x="570" y="149" width="65" height="20" rx="4" fill="#ffc66a"/>
+      <text x="792" y="165" fill="#ffffff" font-size="19" font-weight="bold">5/16</text>
+    </g>
+    <g id="topic">
+      <text x="32" y="223" fill="#ffffff" font-size="19">Write from a topic</text>
+      <rect x="260" y="207" width="208" height="20" rx="4" fill="#304c61"/>
+      <rect x="260" y="207" width="78" height="20" rx="4" fill="#65e2c6"/>
+      <text x="482" y="223" fill="#ffffff" font-size="19" font-weight="bold">6/16</text>
+      <rect x="570" y="207" width="208" height="20" rx="4" fill="#304c61"/>
+      <rect x="570" y="207" width="208" height="20" rx="4" fill="#ffc66a"/>
+      <text x="792" y="223" fill="#ffffff" font-size="19" font-weight="bold">16/16</text>
+    </g>
+    <g id="direct_rewrite">
+      <text x="32" y="281" fill="#ffffff" font-size="19">Rewrite a passage</text>
+      <rect x="260" y="265" width="208" height="20" rx="4" fill="#304c61"/>
+      <rect x="260" y="265" width="13" height="20" rx="4" fill="#65e2c6"/>
+      <text x="482" y="281" fill="#ffffff" font-size="19" font-weight="bold">1/16</text>
+      <rect x="570" y="265" width="208" height="20" rx="4" fill="#304c61"/>
+      <rect x="570" y="265" width="52" height="20" rx="4" fill="#ffc66a"/>
+      <text x="792" y="281" fill="#ffffff" font-size="19" font-weight="bold">4/16</text>
+    </g>
+    <g id="continuation">
+      <text x="32" y="339" fill="#ffffff" font-size="19">Continue a passage</text>
+      <rect x="260" y="323" width="208" height="20" rx="4" fill="#304c61"/>
+      <rect x="260" y="323" width="117" height="20" rx="4" fill="#65e2c6"/>
+      <text x="482" y="339" fill="#ffffff" font-size="19" font-weight="bold">9/16</text>
+      <rect x="570" y="323" width="208" height="20" rx="4" fill="#304c61"/>
+      <rect x="570" y="323" width="208" height="20" rx="4" fill="#ffc66a"/>
+      <text x="792" y="339" fill="#ffffff" font-size="19" font-weight="bold">16/16</text>
+    </g>
+    <text x="32" y="390" font-size="16" fill="#cbdce8">The cutoff targeted a 5% false-positive rate on separate calibration data.</text>
+    <text x="32" y="414" font-size="16" fill="#cbdce8">Each draft counts once if any of its passages crossed that cutoff.</text>
+  </g>
+</svg>

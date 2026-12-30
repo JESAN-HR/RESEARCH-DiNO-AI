@@ -6,6 +6,8 @@
 
 ## Documentation for v0.3.0
 
+- Add a [project showcase](showcase/README.md) with a screenshot tour, illustrated guides, side-by-side sample reports, offline help, a chart of the pilot results and a technical review.
+- Add a [Windows build history](output/README.md) with package checksums for v0.1.0, v0.2.0 and v0.3.0 and two synthetic v0.2.0 examples.
 - Explain the [detection results](DETECTION-PERFORMANCE.md) by task and generator, including the distinction between passage recall and the share of a manuscript written by AI.
 - Add downloadable guides, standalone offline help, synthetic PDF examples and reader screenshots to the source repository. The README now shows matched outcomes by writing task and generator. Private builds and working reports remain ignored.
 

@@ -113,3 +113,26 @@ reports/
 !/output/v0.3.0/README.md
 !/output/v0.2.0/full.pdf
 !/output/v0.2.0/summary.pdf
+
+# The showcase links to reviewed source files. Only allow its pages and previews.
+/showcase/*
+!/showcase/README.md
+!/showcase/guides/
+!/showcase/screenshots/
+!/showcase/sample-reports/
+!/showcase/offline-help/
+!/showcase/evaluation/
+!/showcase/technical-review/
+/showcase/*/*
+!/showcase/guides/README.md
+!/showcase/guides/user-manual.png
+!/showcase/guides/developer-guide.png
+!/showcase/guides/complete-guide.png
+!/showcase/screenshots/README.md
+!/showcase/sample-reports/README.md
+!/showcase/sample-reports/full.png
+!/showcase/sample-reports/summary.png
+!/showcase/offline-help/README.md
+!/showcase/evaluation/README.md
+!/showcase/evaluation/drafts-by-task.svg
+!/showcase/technical-review/README.md

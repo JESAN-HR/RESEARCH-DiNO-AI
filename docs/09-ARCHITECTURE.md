@@ -18,8 +18,10 @@ The windowed launcher starts runtime/pythonw.exe in isolated mode. The packaged 
 | tools | Packaging, guides, reference, studies and verification |
 | tests and fixtures | Automated checks and synthetic examples |
 | docs and root Markdown | Guides, evidence, roadmap, change log and operating rules |
+| showcase | Reader tour, guide covers, sample report previews, evaluation chart and technical review |
+| output | Selected build history and synthetic examples. Other local outputs stay ignored. |
 | pyproject.toml and requirements lists | Package identity, installation and dependency pins |
 | models, data, .venv | Ignored local packs, research data and dependencies |
-| build, dist, tmp, output | Ignored tools, builds, scratch work and review artifacts |
+| build, dist, tmp | Ignored tools, builds and scratch work |
 
 AGENTS.md defines contributor rules. STATUS.md records actual verification. LICENSE covers original project code. Third-party materials keep their own terms.
