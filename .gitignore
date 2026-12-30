@@ -96,3 +96,18 @@ reports/
 !/docs/examples/full.pdf
 !/docs/examples/summary.pdf
 !/docs/help/index.html
+
+# The public build history is a small, reviewed subset of the root output folder.
+# Keep generated reports, archives and future version folders private by default.
+!/output/
+/output/*
+!/output/README.md
+!/output/v0.1.0/
+!/output/v0.2.0/
+!/output/v0.3.0/
+/output/v*/*
+!/output/v0.1.0/README.md
+!/output/v0.2.0/README.md
+!/output/v0.3.0/README.md
+!/output/v0.2.0/full.pdf
+!/output/v0.2.0/summary.pdf

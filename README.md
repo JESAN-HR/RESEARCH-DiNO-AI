@@ -10,6 +10,7 @@
   <a href="docs/01-QUICK-START.md">Quick start</a> ·
   <a href="docs/guides/User-Manual.pdf">User manual</a> ·
   <a href="docs/examples/full.pdf">Sample report</a> ·
+  <a href="output/README.md">Build history</a> ·
   <a href="DETECTION-PERFORMANCE.md">Detection performance</a> ·
   <a href="PRIVACY.md">Privacy</a>
 </p>
@@ -19,6 +20,8 @@ Review a draft on your own computer. Choose which paragraphs to analyze, see the
 **v0.3.0 is available as source code.** The Windows installer and model weights are outside this repository. [Set up the source](#prepare-a-new-developer-machine) or [explore the guides](#guides-and-example-reports) without installing anything.
 
 Feature development is frozen at v0.3.0. The private portable build passed checks on the development PC. Clean, disconnected Windows installation and removal still need verification. See the [final engineering report](FINAL-REPORT.md).
+
+**Three Windows builds** · [v0.1.0 · First CPU reader](output/v0.1.0/README.md) → [v0.2.0 · Report privacy](output/v0.2.0/README.md) → [v0.3.0 · Native launcher and offline setup](output/v0.3.0/README.md)
 
 ![Dark mode results showing two analyzed passages, two excluded headings and no flagged percentage](docs/screenshots/analysis.png)
 
