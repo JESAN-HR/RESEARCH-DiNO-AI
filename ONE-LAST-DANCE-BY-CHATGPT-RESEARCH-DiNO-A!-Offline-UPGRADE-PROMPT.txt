@@ -1,0 +1,24 @@
+I am continuing my existing project RESEARCH-DiNO-A!
+from a previous Codex account.
+
+Read the attached ONE-LAST-DANCE-BY-CHATGPT-RESEARCH-DiNO-A!-Offline-UPGRADE-PROMPT.md
+completely before making changes.
+
+Follow the instructions under Begin prompt.
+
+My primary research objective is achieving 90% or greater
+AI detection recall, especially for AI writing generated
+from genuine research notes, while maintaining low false
+positives and completely offline CPU-only operation.
+
+Preserve the existing working application.
+
+Begin with a repository audit, then implement the first
+feasible experimental improvements.
+
+Do not stop after planning.
+
+Save a resumable development handoff so future Codex
+sessions can continue without previous chat history.
+
+Do not publish anything without my permission.

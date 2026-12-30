@@ -75,6 +75,7 @@ reports/
 *.[dD][oO][cC]
 *.[dD][oO][cC][xX]
 *.[tT][xX][tT]
+!/ONE-LAST-DANCE-BY-CHATGPT-RESEARCH-DiNO-A!-Offline-UPGRADE-PROMPT.txt
 !/requirements-lock.txt
 !/requirements-eval.txt
 !/fixtures/demo.txt
