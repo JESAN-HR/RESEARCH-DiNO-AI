@@ -1,0 +1,13 @@
+Read NEXT-CODEX.md completely.
+
+Follow its engineering brief as my request.
+
+Begin the separate CPU-only detection improvement
+experiment immediately.
+
+Preserve my existing working application.
+
+Work autonomously, implement and test actual improvements,
+and maintain a resumable research handoff.
+
+Never fabricate results or compromise offline privacy.
