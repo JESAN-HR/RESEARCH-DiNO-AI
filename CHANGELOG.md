@@ -1,5 +1,9 @@
 # Changelog
 
+## Final engineering review · v0.3.0
+
+- Freeze feature development and retain the existing private build. Record local verification, the disconnected Windows acceptance checklist and the decision to keep Desklib uncalibrated in the [final report](FINAL-REPORT.md). No version change or binary release.
+
 ## Documentation for v0.3.0
 
 - Add downloadable guides, standalone offline help, synthetic PDF examples and reader screenshots to the source repository. The README now shows matched outcomes by writing task and generator. Private builds and working reports remain ignored.

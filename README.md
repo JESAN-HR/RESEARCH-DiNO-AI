@@ -18,6 +18,8 @@ Review a draft on your own computer. Choose which paragraphs to analyze, see the
 
 **v0.3.0 is available as source code.** The Windows installer and model weights are outside this repository. [Set up the source](#prepare-a-new-developer-machine) or [explore the guides](#guides-and-example-reports) without installing anything.
 
+Feature development is frozen at v0.3.0. The private portable build passed checks on the development PC. Clean, disconnected Windows installation and removal still need verification. See the [final engineering report](FINAL-REPORT.md).
+
 ![Dark mode results showing two analyzed passages, two excluded headings and no flagged percentage](docs/screenshots/analysis.png)
 
 *The screenshots and reports use synthetic classroom examples. Amber marks analyzed text and gray marks exclusions. Neither color establishes authorship.*

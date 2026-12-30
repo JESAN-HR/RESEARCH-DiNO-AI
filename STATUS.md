@@ -1,6 +1,47 @@
 # RESEARCH-DiNO-A! handoff · v0.3.0
 
-**Private Windows engineering build verified on the development PC. Binary distribution blocked.** Base commit 019d8a9. Keep Desklib Academic v1.01 FP32 as the CPU reference. No calibrated percentage, public application release or installation on the host. See the [development report](docs/V03-HANDOFF.md), [crossed study](docs/CROSSED-RESULTS.md), [license review](docs/THIRD-PARTY-REVIEW.md) and [next milestone](ROADMAP.md).
+**Final engineering review closed on 30 December 2026. Feature development frozen at v0.3.0.** See the [final report and manual checklist](FINAL-REPORT.md). Hold v1.0.0 pending clean disconnected Windows acceptance and exact asset and notice clearance. No new release, installation on this host or change to the detector, application, build scripts or original packages.
+
+## Final verification · working tree based on b24847b
+
+- The existing job `all-dmotq2me` passed extraction-only verification on a byte-identical temporary copy of Setup. Intentional exit 1, fresh marker matched the launcher hash, no per-user uninstall entry before or after. The original setup SHA-256 remained unchanged. The portable inventory matched all 21,650 files with no extras. The project verifier passed again after testing. Both sets of eight Desklib files matched the registry. The packaged application modules and all 16 guide chapters matched source after line-ending normalization.
+- Native Windows at 125% with compiler and CPU tests enabled yielded 70 passed, 0 failed, 0 skipped in 110.53 s. Pytest listed two SWIG deprecation warnings and a further SWIG warning appeared at shutdown. Dependency check passed. Reference delta on the 100-token demo was zero. The frozen [crossed tables](docs/CROSSED-RESULTS.md) reproduced from the original aggregates. Retain Desklib FP32, no calibrated percentages.
+- Two portable launches, three 30/30-word format checks, two identical scans with 112 analyzed and 17 excluded words, full and summary privacy checks passed. No intercepted network attempts. Zero endpoints observed in 561 Windows process samples, none inaccessible. No packet capture or disconnected host. F1 displayed 16 chapters. After cancelling an active scan, retry scored 10,000/10,000 synthetic words across 21 passages in 151.66 s with concurrent tests. The summary PDF reopened and the input hash matched after closing.
+- No disposable Windows guest was available. Sandbox and Hyper-V were disabled. Installation, shortcuts, the installed workflow without development prerequisites, uninstallation, reinstallation and preservation through removal remain unverified. See [third-party review](docs/THIRD-PARTY-REVIEW.md) for unresolved redistribution terms. Keep the unsigned binaries private.
+
+Run from the prepared project root. The extra verification scripts and `SHA256SUMS` in `output\final-v0.3.0` are local to this checkout. The setup probe checks the exact known hash and uses temporary extraction only. The session probe uses the packaged runtime and synthetic data.
+
+```powershell
+$job = '.\dist\v0.3.0\all-dmotq2me'
+$py = '.\.venv\Scripts\python.exe'
+$qa = '.\output\final-v0.3.0'
+& $py -B "$qa\verify_installer.py"
+& $py -B -m tools.windows_qa "$job\portable"
+& "$job\portable\runtime\python.exe" -I -B "$qa\verify_session.py"
+.\scripts\verify-payload.ps1 -Folder "$job\portable" -Manifest "$job\portable.sha256"
+& $py -B -m pip check
+& $py -B tools\reference.py
+& $py -B -m tools.crossed_tables
+$env:QT_QPA_PLATFORM='windows'
+$env:QT_SCALE_FACTOR='1.25'
+$env:DINO_COMPILER_TEST='1'
+$env:TEMP=(New-Item -ItemType Directory -Force (Join-Path $env:TEMP 'dino-v03-qa')).FullName
+$env:TMP=$env:TEMP
+.\scripts\test.ps1 --tb=short -ra
+```
+
+Use a fresh PowerShell session for the original build commands below. The tables check requires the original frozen research aggregates in the developer's temporary directory.
+
+Checked 80 local document and image references across 32 Markdown files. The final checksum list uses project-relative paths and includes the original portable inventory, setup, launcher, runtime entry points, model assets, help, build inputs and closure records. Compare from the project root using this PowerShell check.
+
+```powershell
+Get-Content -LiteralPath '.\output\final-v0.3.0\SHA256SUMS' | ForEach-Object {
+    $expected, $file = $_ -split '  ', 2
+    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $file -ErrorAction Stop).Hash -ne $expected) {
+        throw "Final checksum mismatch for $file"
+    }
+}
+```
 
 ## Public documentation
 
@@ -8,7 +49,7 @@ The [README](README.md) links to three v0.3.0 guides, two synthetic example repo
 
 All five PDFs and three PNGs matched their reviewed copies byte for byte. The standalone HTML embeds the two verified screenshots. Checked all 16 chapter links and 38 README links, anchors and images. Git exposed the nine intended files and ignored 17 example private paths in both case modes. Recheck with `git ls-files -ci --exclude-standard` (expect no output) and `git check-ignore --no-index -v output/other.md docs/examples/new.pdf docs/screenshots/other.png` (expect all three ignored). Keep the file-specific exceptions in .gitignore narrow. Do not stage the working output directory.
 
-## Current build and reproducible checks
+## Original v0.3.0 build and reproducible checks
 
 - After the interruption, checked the local source at c955cb5. Only the offscreen font test differed from the first review ZIP. That archive's isolated test run had 66 passes, one failure and three skips. The Qt offscreen plugin started with zero font families. The corrected test loads Segoe UI into that process only, keeping its geometry assertions. With the corrected source, an extracted copy passed 67 tests and skipped two model tests and the opt-in compiler test. The full native rerun passed 70 with no skips in 87.63 s and two SWIG warnings. No packaged application code changed. The ZIP test uses the development interpreter with the extracted src first on PYTHONPATH and asserts the model is absent.
 - Full build job `dist\v0.3.0\all-dmotq2me` completed through `.\scripts\build-all.ps1` at 125% scaling using a fresh local TEMP and TMP. The standalone `.\scripts\build-exe.ps1` also compiled successfully. Launcher and setup use version 0.3.0.0 and publisher RESEARCH-DiNO-A! contributors. Prior builds remain separate.
@@ -34,7 +75,7 @@ $env:DINO_COMPILER_TEST='1'
 & $py -B -m tools.crossed_tables
 ```
 
-Before modifying detection, use the [roadmap](ROADMAP.md). The next gates are a fresh disconnected Windows matrix, exact third-party obligations, a signed build and a new author-linked evaluation focused on drafting from notes. No external delivery without explicit authorization.
+The [final report](FINAL-REPORT.md) supersedes earlier milestone plans. No external delivery without explicit authorization.
 
 # Historical handoff · v0.2.0
 

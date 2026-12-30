@@ -1,5 +1,7 @@
 # RESEARCH-DiNO-A! v0.3.0 development report
 
+Historical build record. The [final engineering report](../FINAL-REPORT.md) supersedes the proposed next milestone below.
+
 Private Windows engineering build based on 019d8a9. No commit, push, public release or installation of the reader on this host. The earlier portable folders and v0.2.0 archive remain in place.
 
 ## 1. Implemented features
