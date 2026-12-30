@@ -71,6 +71,8 @@ The launcher-only and full build commands ran here. The portable-only and instal
 
 ## 11. Quality checks
 
+The first review ZIP preceded the headless font test fix. Its isolated check had one geometry failure. Loading the actual Windows UI font in the test process fixed the problem without relaxing the assertion or changing the application. The corrected review source passed 67 tests using the existing Python environment. Two tests require the omitted model and one requires compiler integration, so those three skipped. The native suite with those resources passed all 70 again. The installer, launcher and all three guides still match the verified build.
+
 The full native Windows build run passed 70 tests, zero failures and zero skips, with two non-fatal SWIG deprecation warnings. The CPU adapter and independent reference returned 0.3575449288 on the supplied synthetic example, absolute delta zero. This verifies parity on that input only.
 
 - The packaged repeat check produced 112 analyzed and 17 excluded words on both passes. The source interval [0,678) spans pages 1 and 2, paragraphs 1 and 2. The unchecked 15-word note, one heading and one insufficient-evidence word stayed excluded.
